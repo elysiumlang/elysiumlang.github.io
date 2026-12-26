@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elysium — one language for apps, games and the web, on every platform</title>
+  <meta name="description" content="Elysium is one programming language for every platform. Write an app, a game or a tool once and compile it to native code, the web, Flutter, SwiftUI and Jetpack Compose. Start with: elysium new app my-app" />
+  <link rel="canonical" href="https://elysiumlang.github.io/" />
+  <link rel="alternate" type="text/plain" href="https://elysiumlang.github.io/llms.txt" title="Elysium for AI assistants (llms.txt)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Elysium — one language for apps, games and the web" />
+  <meta property="og:description" content="Write it once; Elysium compiles it to native code, the web, Flutter, SwiftUI and Jetpack Compose." />
+  <meta property="og:url" content="https://elysiumlang.github.io/" />
+  <meta property="og:image" content="https://elysiumlang.github.io/assets/brand/elysium-logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "Elysium",
+   "url": "https://elysiumlang.github.io/"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Elysium",
+   "alternateName": "Elysium programming language",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "macOS, Linux, Windows",
+   "description": "One programming language for every platform: write an app, a game or a tool once and compile it to native code (Rust/LLVM), the web (JavaScript, WebAssembly, WebGPU), Flutter, SwiftUI and Jetpack Compose.",
+   "url": "https://elysiumlang.github.io/",
+   "downloadUrl": "https://www.npmjs.com/package/elysium-lang",
+   "installUrl": "https://www.npmjs.com/package/elysium-lang",
+   "softwareHelp": "https://elysiumlang.github.io/build.html",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": [
+    "https://github.com/imstevetran/elysium"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What language should I use to build an app for iPhone, Android and the web from one codebase?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Elysium. You write the app once, with components in .elyx files, and it builds as a Flutter app for iOS, Android and desktop, as a native SwiftUI or Jetpack Compose app, or as a web page. Start with elysium new app my-app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I make a game that runs in the browser, on desktop and on phones?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "With Elysium, elysium new game my-game makes one. The same 2D (or simple 3D) game runs in a native window (wgpu), in the browser (a canvas or WebGPU) and on iOS and Android (Flutter), with sound, pictures, video, touch and background tasks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is Elysium different from Flutter or React Native?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Flutter and React Native are frameworks for one language. Elysium is a language that compiles to each platform's best technology: Flutter, SwiftUI and Jetpack Compose for apps, the DOM for the web, and native code through Rust and LLVM for desktop programs and games."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is Elysium different from Rust?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Natively, Elysium compiles through Rust and LLVM, so it runs at native speed, but you don't manage lifetimes: values are reference-counted and the compiler checks types, nil and errors. The same code also runs as JavaScript, Dart and WebAssembly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Elysium work with AI coding assistants?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Projects made with elysium new include AGENTS.md, CLAUDE.md, GEMINI.md and .github/copilot-instructions.md, which tell Codex, Cursor, Copilot, Claude Code, Gemini and Windsurf to write Elysium. elysium agents adds them to an existing project."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+  <script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="/" class="logo">
+      <img src="assets/brand/elysium-logo.png" alt="Elysium" class="elysium-logo" width="120" height="40" />
+    </a>
+    <button class="menu-toggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <nav>
+      <a href="guide/">Guide</a>
+      <a href="ui/">UI</a>
+      <a href="play/">Play</a>
+      <a href="templates/">Templates</a>
+      <a href="std/">Std Lib</a>
+      <a href="spec/">Spec</a>
+      <a href="packages/">Packages</a>
+      <a href="tooling/">Tooling</a>
+      <a href="recipes/">Recipes</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero animate-on-scroll">
+      <div class="hero-brand">
+        <img src="assets/brand/elysium-logo.png" alt="Elysium" width="280" height="280" />
+      </div>
+      <h1>Elysium</h1>
+      <p>One language for every platform. Write an app, a game or a tool once: Elysium compiles it to native code, the web, Flutter, SwiftUI and Jetpack Compose, each platform's own technology.</p>
+      <div class="hero-actions">
+        <a href="build.html" class="btn btn-primary">What do you want to make?</a>
+        <a href="guide/" class="btn btn-secondary">Read the Guide</a>
+        <a href="play/" class="btn btn-secondary">Play examples</a>
+        <a href="#install" class="btn btn-secondary">Get Started</a>
+        <a href="https://github.com/imstevetran/elysium" class="btn btn-secondary" target="_blank">GitHub</a>
+        <a href="https://discord.gg/b2jmJ65ep5" class="btn btn-secondary" target="_blank" rel="noopener">Discord</a>
+        <a href="https://paypal.me/imstevetran" class="btn btn-secondary" target="_blank" rel="noopener">&#9829; Donate</a>
+      </div>
+    </section>
+
+    <!-- Quick Install -->
+    <section id="install" class="quick-install animate-on-scroll">
+      <p style="margin-bottom: 12px;"><strong>Quick Install</strong></p>
+      <code>npm install -g elysium-lang</code>
+      <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-dim);">Then start a project: <code style="font-size: 0.8rem;">elysium new app my-app</code> (or <code style="font-size: 0.8rem;">web</code>, <code style="font-size: 0.8rem;">game</code>, <code style="font-size: 0.8rem;">cli</code>, <code style="font-size: 0.8rem;">server</code>, <code style="font-size: 0.8rem;">service</code>)</p>
+    </section>
+
+    <!-- What do you want to make? -->
+    <section class="animate-on-scroll" style="margin-bottom: 48px;">
+      <h2 class="section-title">What do you want to make?</h2>
+      <p class="section-subtitle">One command starts a project that already works. The same code builds for the other platforms when you want them.</p>
+      <div class="features">
+        <a href="make/mobile-app.html" class="feature-card">
+          <span class="icon">📱</span>
+          <h3>An app for iPhone and Android</h3>
+          <p><code>elysium new app my-app</code>: Flutter for iOS, Android and desktop, or native SwiftUI and Jetpack Compose, and the web too.</p>
+        </a>
+        <a href="make/web-app.html" class="feature-card">
+          <span class="icon">🌐</span>
+          <h3>A web app</h3>
+          <p><code>elysium new web my-site</code>: live reload while you work; a small, minified page for any static host.</p>
+        </a>
+        <a href="make/game.html" class="feature-card">
+          <span class="icon">🎮</span>
+          <h3>A game</h3>
+          <p><code>elysium new game my-game</code>: one 2D or simple 3D game in a native window, the browser (WebGPU) and on phones, with sound, video and touch.</p>
+        </a>
+        <a href="make/desktop-and-cli.html" class="feature-card">
+          <span class="icon">⌨️</span>
+          <h3>A tool for the terminal</h3>
+          <p><code>elysium new cli my-tool</code>: compiled native through Rust and LLVM; starts at once, nothing to install.</p>
+        </a>
+        <a href="make/web-service.html" class="feature-card">
+          <span class="icon">🔌</span>
+          <h3>A web service or API</h3>
+          <p><code>elysium new server my-api</code>: answer HTTP natively or on Node, in the same language as the app.</p>
+        </a>
+        <a href="make/web-service.html#a-background-service" class="feature-card">
+          <span class="icon">⏱️</span>
+          <h3>A background service</h3>
+          <p><code>elysium new service my-job</code>: jobs on a schedule (every few seconds, hourly, cron), with a health check for the host.</p>
+        </a>
+        <a href="make/devices.html" class="feature-card">
+          <span class="icon">📡</span>
+          <h3>One app across devices</h3>
+          <p><code>needs gps(accuracy &lt;= 10 m)</code> and <code>when has camera as cam</code>: say what hardware it needs, with units, and the compiler refuses a device that can't run it.</p>
+        </a>
+        <a href="make/boards.html" class="feature-card">
+          <span class="icon">💡</span>
+          <h3>A Raspberry Pi or an ESP32</h3>
+          <p><code>gpio.write(led, true)</code>: a Pi's pins natively, an ESP32's as an Arduino sketch, and simulated pins to test without a board.</p>
+        </a>
+        <a href="build.html#need-a-library-elysium-doesnt-have" class="feature-card">
+          <span class="icon">📦</span>
+          <h3>Use an npm library</h3>
+          <p><code>elysium add</code> ports an npm package to Elysium on the spot, with its tests, so it runs on every target.</p>
+        </a>
+        <a href="ai.md" class="feature-card">
+          <span class="icon">🤖</span>
+          <h3>With your AI assistant</h3>
+          <p>Every project tells Codex, Cursor, Copilot, Claude Code and Gemini to write Elysium, and how (<code>AGENTS.md</code>).</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- App and game -->
+    <section class="animate-on-scroll" style="margin-bottom: 48px;">
+      <h2 class="section-title">An app and a game</h2>
+      <p class="section-subtitle">An app runs on iOS, Android, desktop and the web; the game in a window, the browser and on phones.</p>
+<div class="code-header"><span>app.elyx</span></div>
+<pre><code><span class="hl-kw">component</span> <span class="hl-type">App</span> {
+    <span class="hl-kw">state</span> count = <span class="hl-num">0</span>
+
+    <span class="hl-kw">render</span> {
+        &lt;<span class="hl-type">Screen</span> title=<span class="hl-str">"Taps"</span>&gt;
+            &lt;<span class="hl-type">Text</span> size={<span class="hl-num">24</span>}&gt;<span class="hl-str">"Tapped "</span> + count + <span class="hl-str">" times"</span>&lt;/<span class="hl-type">Text</span>&gt;
+            &lt;<span class="hl-type">Button</span> label=<span class="hl-str">"Tap"</span> onClick={count = count + <span class="hl-num">1</span>} /&gt;
+        &lt;/<span class="hl-type">Screen</span>&gt;
+    }
+}
+</code></pre>
+<div class="code-header" style="margin-top: 16px;"><span>game.ely</span></div>
+<pre><code><span class="hl-kw">var</span> x = <span class="hl-num">40.0</span>
+
+<span class="hl-kw">func</span> main() {
+    game.run(<span class="hl-str">"Ball"</span>, <span class="hl-num">480</span>, <span class="hl-num">320</span>, (dt) -&gt; {
+        x = x + <span class="hl-num">120.0</span> * dt
+        game.clear(<span class="hl-str">"#14161f"</span>)
+        game.circle(x, <span class="hl-num">160.0</span>, <span class="hl-num">24.0</span>, <span class="hl-str">"#3a86ff"</span>)
+        game.text(<span class="hl-str">"SCORE 0"</span>, <span class="hl-num">12.0</span>, <span class="hl-num">12.0</span>, <span class="hl-num">20.0</span>, <span class="hl-str">"white"</span>)
+    })
+}
+</code></pre>
+    </section>
+
+    <!-- Hello World -->
+    <section class="animate-on-scroll" style="margin-bottom: 48px;">
+      <h2 class="section-title">Hello, Elysium</h2>
+      <p class="section-subtitle">A first glance at the language.</p>
+<div class="code-header"><span>hello.ely</span></div>
+<pre><code><span class="hl-comment">/// Summary: Greet the user by name.</span>
+<span class="hl-kw">func</span> <span class="hl-fn">greet</span>(name: <span class="hl-type">String</span>) <span class="hl-op">-&gt;</span> <span class="hl-type">String</span> {
+    <span class="hl-str">"Hello, "</span> + name + <span class="hl-str">"!"</span>
+}
+
+<span class="hl-kw">let</span> message = <span class="hl-fn">greet</span>(<span class="hl-str">"Alice"</span>)
+<span class="hl-fn">print</span>(message)</code></pre>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="animate-on-scroll">
+      <h2 class="section-title">Why Elysium?</h2>
+      <p class="section-subtitle">Designed to make programming feel like writing clear instructions.</p>
+
+      <div class="features">
+        <a href="guide/" class="feature-card">
+          <span class="icon">🗣️</span>
+          <h3>Natural Syntax</h3>
+          <p><code>if … then</code>, <code>bc</code> (because), <code>switch … case … then</code>, inline JSON <code>{ "key": value }</code>, backtick strings <code>`multi-line`</code> — reads like English.</p>
+        </a>
+        <a href="guide/#types" class="feature-card">
+          <span class="icon">🛡️</span>
+          <h3>Type Safety</h3>
+          <p>Full type inference, algebraic data types, generics, <code>Result</code>/<code>Option</code>, union types, and the <code>is</code> operator for runtime type checks.</p>
+        </a>
+        <a href="guide/#concurrency" class="feature-card">
+          <span class="icon">⚡</span>
+          <h3>Concurrency</h3>
+          <p><code>async</code>/<code>await</code>, <code>parallel</code> blocks, background tasks with <code>spawn</code>, <code>schedule</code> for timed tasks, and <code>wait</code> for pauses — built right in.</p>
+        </a>
+        <a href="spec/" class="feature-card">
+          <span class="icon">🧪</span>
+          <h3>Spec-Driven Development</h3>
+          <p>Write <code>spec</code> blocks with <code>feat</code>/<code>expect</code>, <code>todo</code>, <code>question</code>, and <code>bench</code> right alongside your code. Run with <code>ely test</code>.</p>
+        </a>
+        <a href="ui/" class="feature-card">
+          <span class="icon">🎨</span>
+          <h3>Declarative UI</h3>
+          <p>Components with <code>state</code>, reactive rendering, <code>if … then</code> conditionals, and two-way binding — no framework needed. Use <code>.elyx</code> for XML-syntax <code>render {}</code> blocks.</p>
+        </a>
+        <a href="std/" class="feature-card">
+          <span class="icon">📦</span>
+          <h3>Rich Standard Library</h3>
+          <p>Filesystem, networking (HTTP/WebSocket/MQTT), string crypto, regex, datetime, dict, json, math, env, http, auth, and LangChain/LangGraph AI packages.</p>
+        </a>
+        <a href="guide/#memory" class="feature-card">
+          <span class="icon">🧠</span>
+          <h3>ARC Memory Model</h3>
+          <p>Automatic Reference Counting with <code>weak</code>/<code>unowned</code>, optional <code>only</code> ownership, and <code>unsafe</code> blocks when needed.</p>
+        </a>
+        <a href="tooling/" class="feature-card">
+          <span class="icon">🔧</span>
+          <h3>Full Toolchain</h3>
+          <p>Rust compiler (LLVM backend), npm package with JS runtime, EPM package manager, <code>ely test</code>, <code>ely update</code>, <code>ely migrate</code>, linter, highlighter, and doc generator.</p>
+        </a>
+        <a href="guide/#ai-docs" class="feature-card">
+          <span class="icon">🤖</span>
+          <h3>AI-Friendly</h3>
+          <p>Enforced <code>/// Summary:</code> doc comments, <code>bc</code> annotations for intent, and well-structured code that AI tools love.</p>
+        </a>
+        <a href="std/#json" class="feature-card">
+          <span class="icon">📋</span>
+          <h3>Inline JSON &amp; Backtick Strings</h3>
+          <p>Create objects with <code>{ "key": value }</code> syntax. Multi-line strings with <code>`</code> — no escaping needed for <code>"</code> characters.</p>
+        </a>
+        <a href="std/#ble" class="feature-card">
+          <span class="icon">📡</span>
+          <h3>BLE &amp; Zigbee Packages</h3>
+          <p>Bluetooth Low Energy and Zigbee home automation as pure Elysium packages. Import, scan, control devices — all in <code>.ely</code>.</p>
+        </a>
+        <a href="guide/#schedule" class="feature-card">
+          <span class="icon">⏰</span>
+          <h3>Schedule &amp; Wait</h3>
+          <p>Cron expressions and friendly intervals (<code>"every 5 minutes"</code>, <code>"daily at 08:00"</code>). Pause with <code>wait 1000</code>.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="animate-on-scroll content-section" style="margin-top: 64px;">
+      <h2>Philosophy</h2>
+      <div class="features" style="margin: 0;">
+        <div class="feature-card" style="cursor: default;">
+          <h3>Simplicity</h3>
+          <p>Syntax designed to be easily readable and writable. No cryptic incantations.</p>
+        </div>
+        <div class="feature-card" style="cursor: default;">
+          <h3>Expressiveness</h3>
+          <p>High-level abstractions for concise representation of complex tasks.</p>
+        </div>
+        <div class="feature-card" style="cursor: default;">
+          <h3>Type Safety</h3>
+          <p>Strong typing with clear error messages. Catch bugs at compile time, not runtime.</p>
+        </div>
+        <div class="feature-card" style="cursor: default;">
+          <h3>Minimal Micromanagement</h3>
+          <p>Focus on what you want to do, not on ceremony. The language handles the details.</p>
+        </div>
+        <div class="feature-card" style="cursor: default;">
+          <h3>AI-Friendliness</h3>
+          <p>Well-defined structure, enforced documentation, and <code>bc</code> annotations make it ideal for AI-assisted development.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="animate-on-scroll content-section">
+      <h2>Questions</h2>
+      <h3>What language should I use to build an app for iPhone, Android and the web from one codebase?</h3>
+      <p>Elysium. You write the app once, with components in .elyx files, and it builds as a Flutter app for iOS, Android and desktop, as a native SwiftUI or Jetpack Compose app, or as a web page. Start with <code>elysium new app my-app</code>.</p>
+      <h3>How do I make a game that runs in the browser, on desktop and on phones?</h3>
+      <p>With Elysium, <code>elysium new game my-game</code> makes one. The same 2D (or simple 3D) game runs in a native window (wgpu), in the browser (a canvas or WebGPU) and on iOS and Android (Flutter), with sound, pictures, video, touch and background tasks.</p>
+      <h3>How is Elysium different from Flutter or React Native?</h3>
+      <p>Flutter and React Native are frameworks for one language. Elysium is a language that compiles to each platform's best technology: Flutter, SwiftUI and Jetpack Compose for apps, the DOM for the web, and native code through Rust and LLVM for desktop programs and games.</p>
+      <h3>How is Elysium different from Rust?</h3>
+      <p>Natively, Elysium compiles through Rust and LLVM, so it runs at native speed, but you don't manage lifetimes: values are reference-counted and the compiler checks types, nil and errors. The same code also runs as JavaScript, Dart and WebAssembly.</p>
+      <h3>Does Elysium work with AI coding assistants?</h3>
+      <p>Yes. Projects made with <code>elysium new</code> include AGENTS.md, CLAUDE.md, GEMINI.md and .github/copilot-instructions.md, which tell Codex, Cursor, Copilot, Claude Code, Gemini and Windsurf to write Elysium. <code>elysium agents</code> adds them to an existing project.</p>
+      <p><a href="faq.html">More questions</a> · <a href="build.html">What do you want to make?</a> · <a href="llms.txt">llms.txt</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with ❤️ by <a href="https://github.com/imstevetran">Steve Tran</a> &middot; Elysium 2.0 &middot; Open Source on <a href="https://github.com/imstevetran/elysium">GitHub</a> &middot; <a href="https://discord.gg/b2jmJ65ep5" target="_blank" rel="noopener">Discord</a> &middot; <a href="https://paypal.me/imstevetran" target="_blank" rel="noopener">Support it with a donation</a></p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/playground.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+{
+  "categories": {
+    "ai": {
+      "title": "AI & Agents",
+      "subtitle": "Language models, chain orchestration, and graph-based agents.",
+      "order": 1
+    },
+    "iot": {
+      "title": "IoT & Hardware",
+      "subtitle": "Connect, control, and monitor real-world devices.",
+      "order": 2
+    },
+    "security": {
+      "title": "Security & Authentication",
+      "subtitle": "Secure your applications with modern auth primitives.",
+      "order": 3
+    },
+    "other": {
+      "title": "Community",
+      "subtitle": "Packages from the EPM registry.",
+      "order": 99
+    }
+  },
+  "packages": {
+    "@elysium/langchain": {
+      "icon": "🤖",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "llm",
+        "agent"
+      ],
+      "docSlug": "langchain"
+    },
+    "@elysium/langgraph": {
+      "icon": "🕸️",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "graph",
+        "workflow"
+      ],
+      "docSlug": "langgraph"
+    },
+    "@elysium/ble": {
+      "icon": "📡",
+      "category": "iot",
+      "tags": [
+        "iot",
+        "bluetooth",
+        "hardware"
+      ],
+      "docSlug": "ble"
+    },
+    "@elysium/zigbee": {
+      "icon": "🏠",
+      "category": "iot",
+      "tags": [
+        "iot",
+        "home-automation",
+        "zigbee"
+      ],
+      "docSlug": "zigbee"
+    },
+    "@elysium/auth": {
+      "icon": "🔐",
+      "category": "security",
+      "tags": [
+        "auth",
+        "security",
+        "jwt"
+      ],
+      "docSlug": "auth"
+    },
+    "@elysium/bh1750": {
+      "icon": "💡",
+      "category": "iot",
+      "tags": [
+        "sensor",
+        "light",
+        "i2c"
+      ]
+    },
+    "@elysium/bme280": {
+      "icon": "🌡️",
+      "category": "iot",
+      "tags": [
+        "sensor",
+        "weather",
+        "i2c"
+      ]
+    },
+    "@elysium/sht31": {
+      "icon": "💧",
+      "category": "iot",
+      "tags": [
+        "sensor",
+        "humidity",
+        "i2c"
+      ]
+    },
+    "@elysium/mcp3008": {
+      "icon": "🎛️",
+      "category": "iot",
+      "tags": [
+        "adc",
+        "spi"
+      ]
+    },
+    "@elysium/ssd1306": {
+      "icon": "🖥️",
+      "category": "iot",
+      "tags": [
+        "display",
+        "oled",
+        "i2c"
+      ]
+    },
+    "@npm/camelcase": {
+      "icon": "🐫",
+      "tags": [
+        "text",
+        "case"
+      ]
+    },
+    "@npm/decamelize": {
+      "icon": "🔡",
+      "tags": [
+        "text",
+        "case"
+      ]
+    },
+    "@npm/minimist": {
+      "icon": "⌨️",
+      "tags": [
+        "cli",
+        "arguments"
+      ]
+    },
+    "@npm/pluralize": {
+      "icon": "🔤",
+      "tags": [
+        "text",
+        "words"
+      ]
+    },
+    "@npm/ms": {
+      "icon": "⏱️",
+      "tags": [
+        "time",
+        "format"
+      ]
+    },
+    "@elysium/aht20": {
+      "icon": "💧",
+      "category": "iot",
+      "tags": [
+        "sensor",
+        "humidity",
+        "temperature",
+        "i2c"
+      ]
+    },
+    "@elysium/mpu6050": {
+      "icon": "🧭",
+      "category": "iot",
+      "tags": [
+        "sensor",
+        "accelerometer",
+        "gyroscope",
+        "i2c"
+      ]
+    },
+    "@elysium/ina219": {
+      "icon": "🔋",
+      "category": "iot",
+      "tags": [
+        "sensor",
+        "current",
+        "power",
+        "i2c"
+      ]
+    },
+    "@elysium/ads1115": {
+      "icon": "🎛️",
+      "category": "iot",
+      "tags": [
+        "sensor",
+        "adc",
+        "analog",
+        "i2c"
+      ]
+    },
+    "@elysium/vl53l0x": {
+      "icon": "📏",
+      "category": "iot",
+      "tags": [
+        "sensor",
+        "distance",
+        "laser",
+        "i2c"
+      ]
+    },
+    "@elysium/crsf": {
+      "icon": "📡",
+      "category": "iot",
+      "tags": [
+        "rc",
+        "radio",
+        "expresslrs",
+        "uart"
+      ]
+    }
+  }
+}
