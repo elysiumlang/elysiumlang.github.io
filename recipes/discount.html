@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discount Calculator — Damn Recipes</title>
+  <meta name="description" content="A full-featured Damn example combining bc, if-then, only, spread, and doc comments." />
+  <link rel="canonical" href="https://damnlang.org/recipes/discount.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Damn" />
+  <meta property="og:title" content="Discount Calculator — Damn Recipes" />
+  <meta property="og:description" content="A full-featured Damn example combining bc, if-then, only, spread, and doc comments." />
+  <meta property="og:url" content="https://damnlang.org/recipes/discount.html" />
+  <meta property="og:image" content="https://damnlang.org/assets/brand/damn-social.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="icon" href="../assets/brand/damn-favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../assets/brand/favicon.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+  <script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="/" class="logo">
+      <img src="/assets/brand/damn-mark.svg" alt="" class="damn-mark" width="30" height="30" /><span class="damn-word">damn</span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <nav>
+      <a href="/guide/">Guide</a>
+      <a href="/ui/">UI</a>
+      <a href="/play/">Play</a>
+      <a href="/templates/">Templates</a>
+      <a href="/built-with/">Built with</a>
+      <a href="/std/">Std Lib</a>
+      <a href="/spec/">Spec</a>
+      <a href="/packages/">Packages</a>
+      <a href="/tooling/">Tooling</a>
+      <a href="/recipes/" class="active">Recipes</a>
+      <a class="gh" href="https://github.com/imstevetran/damn">GitHub</a>
+    </nav>
+  </header>
+  <main class="main">
+    <div class="breadcrumbs"><a href="../">Home</a> / <a href="./">Recipes</a> / <span>Discount Calculator</span></div>
+    <div class="page-header">
+      <h1>Discount Calculator</h1>
+      <p>A showcase of multiple Damn language features in one concise function. <span class="tag diff-advanced">Advanced</span></p>
+    </div>
+    <section class="content-section animate-on-scroll">
+      <h2>Code</h2>
+<div class="code-header"><span>discount.dn</span></div>
+<pre><code><span class="hl-comment">/// Summary: Calculate discount for a customer.</span>
+<span class="hl-kw">func</span> <span class="hl-fn">discount</span>(age: <span class="hl-type">Int</span>, purchases: [<span class="hl-type">Float</span>]) <span class="hl-op">-&gt;</span> <span class="hl-type">Float</span> <span class="hl-kw">bc</span> <span class="hl-str">"Discount policy v3.2"</span> {
+    <span class="hl-kw">let</span> adultAge = <span class="hl-num">18</span> <span class="hl-kw">bc</span> <span class="hl-str">"legal adult age"</span>
+
+    <span class="hl-kw">only</span> age &gt; <span class="hl-num">0</span> <span class="hl-kw">do</span> {
+        <span class="hl-kw">let</span> base = <span class="hl-kw">if</span> age &gt;= adultAge <span class="hl-kw">then</span> <span class="hl-num">0.10</span> <span class="hl-kw">else</span> <span class="hl-num">0.05</span>
+        <span class="hl-kw">let</span> total = sum(<span class="hl-op">…</span>purchases) <span class="hl-kw">bc</span> <span class="hl-str">"total of all purchases"</span>
+        <span class="hl-kw">let</span> extra = <span class="hl-kw">if</span> total &gt; <span class="hl-num">500</span> <span class="hl-kw">then</span> <span class="hl-num">0.05</span> <span class="hl-kw">else</span> <span class="hl-num">0.0</span>
+        min(base + extra, <span class="hl-num">0.20</span>)
+    }
+}</code></pre>
+    </section>
+    <section class="content-section animate-on-scroll">
+      <h2>Features Demonstrated</h2>
+      <table>
+        <tr><th>Feature</th><th>Usage</th></tr>
+        <tr><td><code>/// Summary:</code> doc comment</td><td>Required documentation — enforced by compiler</td></tr>
+        <tr><td><code>bc</code> on function</td><td>Documents business policy: <code>"Discount policy v3.2"</code></td></tr>
+        <tr><td><code>bc</code> on variables</td><td>Annotates values with intent: <code>18 bc "legal adult age"</code></td></tr>
+        <tr><td><code>only … do</code> guard</td><td>Ensures age is positive before computation</td></tr>
+        <tr><td><code>if … then … else</code></td><td>Expression-form conditional for base rate and extra discount</td></tr>
+        <tr><td><code>…</code> spread</td><td>Spreads <code>purchases</code> array into <code>sum()</code></td></tr>
+        <tr><td>Implicit return</td><td>Last expression <code>min(base + extra, 0.20)</code> is returned</td></tr>
+      </table>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="logo" href="/"><img src="/assets/brand/damn-mark.svg" alt="" width="24" height="24" />damn</a>
+    <a href="/guide/">Guide</a>
+    <a href="/std/">Standard library</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/faq.html">Questions</a>
+    <a href="/limitations.html">Limitations</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="https://github.com/imstevetran/damn/discussions">Discussions</a>
+    <a href="https://github.com/imstevetran/damn">GitHub</a>
+    <span class="me">Made by <a href="https://github.com/imstevetran">Steve Tran</a>. Open source.</span>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/playground.js" defer></script>
+</body>
+</html>
